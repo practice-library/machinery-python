@@ -18,5 +18,13 @@
   ],
   "allowAuthorNames": [
     "1fa92c0eae1f2a69a3c8ece519d3e3a4495c7a68e171c73dc676e8f0397d3fe6"
+  ],
+  "exemptPaths": [
+    {
+      "glob": "LICENSE",
+      "terms": [
+        "b7aea881642c85876ceef284badb1db7eca289fc1d474a41d644a0f02bb591d1"
+      ]
+    }
   ]
 }
