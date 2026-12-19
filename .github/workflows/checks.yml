@@ -110,6 +110,6 @@ jobs:
   gate:
     if: always()
     needs: [unit, conformance, leak-scan, denylist, removed-paths, release-note, schema-loosening]
-    uses: practice-library/.github/.github/workflows/gate.yml@1dd90884cca4277db278eb7d4ea17eaebf21e563 # v2.1.0
+    uses: practice-library/.github/.github/workflows/gate.yml@b5c28bd3e0a52349aa0add203ebcff993a2a1c7d # v4.0.1
     with:
       needs: ${{ toJSON(needs) }}
