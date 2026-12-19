@@ -77,7 +77,7 @@ jobs:
             --validator jsonschema --fixtures conformance/fixtures
 
   leak-scan:
-    uses: practice-library/.github/.github/workflows/leak-scan.yml@1dd90884cca4277db278eb7d4ea17eaebf21e563 # v2.1.0
+    uses: practice-library/.github/.github/workflows/leak-scan.yml@b5c28bd3e0a52349aa0add203ebcff993a2a1c7d # v4.0.1
   denylist:
     permissions:
       contents: read
