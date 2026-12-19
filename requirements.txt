@@ -7,8 +7,9 @@
 machinery-gen @ https://github.com/practice-library/machinery/releases/download/gen/go/v0.1.0/machinery_gen-0.1.0-py3-none-any.whl \
     --hash=sha256:166f0afa424798c48bac57403c9d5e6ea6127f1226c8007f81cb23b118a77806
 # The Connect runtime, and the message library it and the generated code are written for.
-connectrpc==0.13.0 \
-    --hash=sha256:21e3839e6745606c72098a2e50b4d52c82dd2c4e21c0e75fbd7b9413548572fd
+connectrpc==0.14.0 \
+    --hash=sha256:e5f106faddf874206f13deb3fd78d11190c4518eff3640c5e1756a001ba35b38 \
+    --hash=sha256:ee253ff430f3b46192caf18fe4ef8379dbc41175e52871aba1f5e6a50b31b5f4
 protobuf-py==0.7.0 \
     --hash=sha256:215c7083946cbe484f1734ba47bfc04913c1b8aa0ad3f0dc36d81da50d6e7fab
 protobuf-py-pure==0.7.0 \
