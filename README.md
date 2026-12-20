@@ -50,7 +50,7 @@ The native wheels have hashes for linux x86_64 and macOS arm64 only. Python 3.11
 `.github/workflows/checks.yml` runs these jobs:
 - `unit` runs the runtime's tests and `tests/guards.py`. Each guard row removes one check from the runtime, and its test must then fail.
 - `conformance` serves `examples/minimal.py` and runs machinery's Connect runner (`conformance/connect_run.py` at the pinned commit) on `conformance/fixtures/`, with schema validation. That example plugin speaks the fact-refresh job's schemas but refreshes nothing; each of its calls shows one outcome.
-- The organisation's reusable workflows from practice-library/.github at release v2.1.0, pinned by full commit: `leak-scan` and the four review guards (`denylist`, `removed-paths`, `release-note`, `schema-loosening`).
+- The organisation's reusable workflows from practice-library/.github at release v4.0.1, pinned by full commit: `leak-scan` and the four review guards (`denylist`, `removed-paths`, `release-note`, `schema-loosening`).
 - The `gate` that the ruleset requires (`gate / gate`).
 
-`.github/required-checks.json` lists exactly the gate's needs. `.github/denylist.json` is the organisation's list, copied from practice-library/.github at that release. Every path is owned by the maintainers (`.github/CODEOWNERS`). `.github/workflows/automerge.yml` merges only allowlisted paths (`.github/automerge-paths.json`, which allows none yet).
+`.github/required-checks.json` lists exactly the gate's needs. `.github/denylist.json` is the organisation's list, copied from practice-library/.github at release v4.0.1, plus one repo-local LICENSE exemption (`exemptPaths`). Every path is owned by the maintainers (`.github/CODEOWNERS`). `.github/workflows/automerge.yml` merges only allowlisted paths (`.github/automerge-paths.json`, which allows none yet).
