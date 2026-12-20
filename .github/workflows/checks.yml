@@ -5,7 +5,8 @@ name: checks
 on:
   pull_request:
     branches: [main]
-    # labeled and unlabeled re-run schema-loosening when a maintainer adds or removes its label.
+    # labeled and unlabeled re-run schema-loosening when a maintainer adds or removes its label. The label
+    # authorizes nothing: a loosening passes only with a maintainer's approval of the exact head.
     types: [opened, synchronize, reopened, labeled, unlabeled]
   push:
     branches: [main]
@@ -77,39 +78,44 @@ jobs:
             --validator jsonschema --fixtures conformance/fixtures
 
   leak-scan:
-    uses: practice-library/.github/.github/workflows/leak-scan.yml@1dd90884cca4277db278eb7d4ea17eaebf21e563 # v2.1.0
+    # E16 source: git ls-remote practice-library/.github refs/tags/v4.0.1 gives this commit
+    uses: practice-library/.github/.github/workflows/leak-scan.yml@b5c28bd3e0a52349aa0add203ebcff993a2a1c7d # v4.0.1
   denylist:
     permissions:
       contents: read
       pull-requests: read
-    # E16 source: order-gh-release-dotfile-fix-20261210 point 4, commit of tag v4.0.0
-    uses: practice-library/.github/.github/workflows/guard.yml@3129d8dc87c7f278516a453514e7ca9a24be2e7c # v4.0.0
+    # E16 source: git ls-remote practice-library/.github refs/tags/v4.0.1 gives this commit
+    uses: practice-library/.github/.github/workflows/guard.yml@b5c28bd3e0a52349aa0add203ebcff993a2a1c7d # v4.0.1
     with:
       guard: denylist
   removed-paths:
     permissions:
       contents: read
       pull-requests: read
-    uses: practice-library/.github/.github/workflows/guard.yml@1dd90884cca4277db278eb7d4ea17eaebf21e563 # v2.1.0
+    # E16 source: git ls-remote practice-library/.github refs/tags/v4.0.1 gives this commit
+    uses: practice-library/.github/.github/workflows/guard.yml@b5c28bd3e0a52349aa0add203ebcff993a2a1c7d # v4.0.1
     with:
       guard: removed-paths
   release-note:
     permissions:
       contents: read
       pull-requests: read
-    uses: practice-library/.github/.github/workflows/guard.yml@1dd90884cca4277db278eb7d4ea17eaebf21e563 # v2.1.0
+    # E16 source: git ls-remote practice-library/.github refs/tags/v4.0.1 gives this commit
+    uses: practice-library/.github/.github/workflows/guard.yml@b5c28bd3e0a52349aa0add203ebcff993a2a1c7d # v4.0.1
     with:
       guard: release-note
   schema-loosening:
     permissions:
       contents: read
       pull-requests: read
-    uses: practice-library/.github/.github/workflows/guard.yml@1dd90884cca4277db278eb7d4ea17eaebf21e563 # v2.1.0
+    # E16 source: git ls-remote practice-library/.github refs/tags/v4.0.1 gives this commit
+    uses: practice-library/.github/.github/workflows/guard.yml@b5c28bd3e0a52349aa0add203ebcff993a2a1c7d # v4.0.1
     with:
       guard: schema-loosening
   gate:
     if: always()
     needs: [unit, conformance, leak-scan, denylist, removed-paths, release-note, schema-loosening]
-    uses: practice-library/.github/.github/workflows/gate.yml@1dd90884cca4277db278eb7d4ea17eaebf21e563 # v2.1.0
+    # E16 source: git ls-remote practice-library/.github refs/tags/v4.0.1 gives this commit
+    uses: practice-library/.github/.github/workflows/gate.yml@b5c28bd3e0a52349aa0add203ebcff993a2a1c7d # v4.0.1
     with:
       needs: ${{ toJSON(needs) }}

@@ -56,7 +56,7 @@ Every error the runtime itself answers (steps 2 to 6) carries a Failure detail.
 ## CI (`.github/workflows/checks.yml`)
 
 - `unit` and `conformance` run on ubuntu-24.04.
-- On top of them run the organisation's `leak-scan`, `denylist`, `removed-paths`, `release-note` and `schema-loosening`, at .github v2.1.0, pinned by commit.
+- On top of them run the organisation's `leak-scan`, `denylist`, `removed-paths`, `release-note` and `schema-loosening`, at .github v4.0.1, pinned by commit.
 - `gate` aggregates them and is the only required check.
 - The triggers are pull requests and pushes to main. **There is no tag trigger.**
 

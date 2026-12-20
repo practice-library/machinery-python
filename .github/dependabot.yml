@@ -8,6 +8,10 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      dot-github:
+        patterns:
+          - "practice-library/.github/*"
   - package-ecosystem: pip
     directory: /
     schedule:

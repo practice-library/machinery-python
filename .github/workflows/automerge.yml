@@ -10,6 +10,7 @@ permissions:
   pull-requests: write
 jobs:
   automerge:
-    uses: practice-library/.github/.github/workflows/automerge.yml@1dd90884cca4277db278eb7d4ea17eaebf21e563 # v2.1.0
+    # E16 source: git ls-remote practice-library/.github refs/tags/v4.0.1 gives this commit
+    uses: practice-library/.github/.github/workflows/automerge.yml@b5c28bd3e0a52349aa0add203ebcff993a2a1c7d # v4.0.1
     with:
       trusted-authors: '["practice-library[bot]"]'
